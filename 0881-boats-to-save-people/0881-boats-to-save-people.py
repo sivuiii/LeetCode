@@ -9,9 +9,7 @@ class Solution:
                 boats += 1
                 last -= 1
                 first += 1
-            elif people[first] <= limit:
-                boats += 1
-                first += 1
             else:
+                boats += 1
                 first += 1
         return boats
