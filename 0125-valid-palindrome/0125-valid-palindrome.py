@@ -7,11 +7,10 @@ class Solution:
                 n.append(val.lower())
 
         left, right = 0, len(n) - 1
-        m = [None] * len(n)
-
         while left <= right:
-            m[left], m[right] = n[right], n[left]
+            if n[left] != n[right]:
+                return False
             left += 1
             right -= 1
 
-        return m == n
+        return True
