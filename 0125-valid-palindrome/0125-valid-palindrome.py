@@ -1,16 +1,21 @@
 class Solution:
     def isPalindrome(self, s: str) -> bool:
 
-        n = []
-        for val in s:
-            if val.isalnum():
-                n.append(val.lower())
+        i, j = 0, len(s)-1
 
-        left, right = 0, len(n) - 1
-        while left <= right:
-            if n[left] != n[right]:
+        while i < j:
+            if not s[i].isalnum():
+                i += 1
+                continue
+
+            if not s[j].isalnum():
+                j -= 1
+                continue
+
+            if s[i].lower() != s[j].lower():
                 return False
-            left += 1
-            right -= 1
+
+            i += 1
+            j -= 1
 
         return True
